@@ -592,8 +592,20 @@
             el.href = `tel:${profile.phone}`;
             el.textContent = profile.phoneDisplay;
           });
-          document.querySelectorAll('a[href*="github.com/abubackend10"]').forEach((el) => {
-            el.href = profile.github;
+          document.querySelectorAll('[data-social]').forEach((el) => {
+            const social = el.dataset.social;
+            if (social === 'email') {
+              el.href = `mailto:${profile.email}`;
+            } else if (profile[social]) {
+              el.href = profile[social];
+              el.classList.remove('hidden');
+              const wrap = el.closest('[data-social-wrap]');
+              if (wrap) wrap.classList.remove('hidden');
+            } else {
+              el.classList.add('hidden');
+              const wrap = el.closest('[data-social-wrap]');
+              if (wrap) wrap.classList.add('hidden');
+            }
           });
         }
 

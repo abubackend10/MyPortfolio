@@ -57,6 +57,12 @@ content:
             label: GitHub
             type: string
             required: true
+          - name: instagram
+            label: Instagram
+            type: string
+          - name: linkedin
+            label: LinkedIn
+            type: string
 
       - name: stats
         label: Statistics
