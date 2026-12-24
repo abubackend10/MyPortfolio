@@ -1,0 +1,210 @@
+{
+  "profile": {
+    "name": "Абубакр",
+    "fullName": "Абубакр Муродилжонов",
+    "role": "Python / Django Backend Developer",
+    "location": {
+      "ru": "Ош, Кыргызстан",
+      "en": "Osh, Kyrgyzstan",
+      "uz": "O'sh, Qirg'iziston"
+    },
+    "email": "abubakrdev10@gmail.com",
+    "phone": "+996555212293",
+    "phoneDisplay": "+996 555 212 293",
+    "github": "https://github.com/abubackend10"
+  },
+
+  "stats": {
+    "projects": "2+",
+    "years": "1+",
+    "apiQuality": "100%"
+  },
+
+  "hero": {
+    "ru": "Backend-разработчик из Оша. Проектирую надёжные REST API, базы данных PostgreSQL, Telegram-ботов и веб-сервисы на Python, Django и DRF.",
+    "en": "Backend developer based in Osh. I build reliable REST APIs, PostgreSQL databases, Telegram bots, and web services using Python, Django, and DRF.",
+    "uz": "O'shlik backend dasturchiman. Python, Django va DRF yordamida ishonchli REST API, PostgreSQL ma'lumotlar bazasi, Telegram-botlar va veb-xizmatlar yarataman."
+  },
+
+  "projects": [
+    {
+      "id": "eec-backend-api",
+      "status": "live",
+      "year": "2026",
+      "image": "https://eec.geekspro.kg/back_media/banner/560da7a7f3653166422f9d2de1b1e2419f27a76d.png",
+      "fallback": "https://placehold.co/900x675/161616/FFFFFF?text=EEC+Backend+API",
+      "githubUrl": "https://github.com/abubackend10",
+      "liveUrl": "https://eec.geekspro.kg/ru",
+      "title": {
+        "ru": "Экотуристический образовательный центр",
+        "en": "Ecotourism Educational Center",
+        "uz": "Ekoturistik ta’lim markazi"
+      },
+      "subtitle": {
+        "ru": "Образовательный экотуристический портал",
+        "en": "Educational Ecotourism Portal",
+        "uz": "Ta’limiy ekoturizm portali"
+      },
+      "role": {
+        "ru": "Backend-разработка и API",
+        "en": "Backend Development & API",
+        "uz": "Backend dasturlash va API"
+      },
+      "description": {
+        "ru": "Образовательная платформа для изучения природы и родного края, участия в экспедициях и экологических инициативах, развития исследовательских навыков и реализации общественно значимых проектов.",
+        "en": "An educational platform for exploring nature and the local region, joining expeditions and environmental initiatives, developing research skills, and implementing socially meaningful projects.",
+        "uz": "Tabiat va ona yurtni o‘rganish, ekspeditsiyalar hamda ekologik tashabbuslarda ishtirok etish, tadqiqot ko‘nikmalarini rivojlantirish va ijtimoiy loyihalarni amalga oshirish uchun ta’lim platformasi."
+      },
+      "result": {
+        "ru": "Проект развернут в сети. Реализованы новости, галерея, образовательные разделы и админ-панель.",
+        "en": "The project is live. It includes news, gallery, educational sections, and managed content through an admin panel.",
+        "uz": "Loyiha onlayn ishlaydi. Yangiliklar, galereya, ta’lim bo‘limlari va admin panel mavjud."
+      },
+      "stack": [
+        "Python",
+        "Django",
+        "DRF",
+        "React",
+        "REST API",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "renessans-catalog",
+      "status": "progress",
+      "year": "2027",
+      "image": "https://placehold.co/900x506/20382f/FFFFFF?text=RENESSANS",
+      "fallback": "https://placehold.co/900x506/20382f/FFFFFF?text=RENESSANS",
+      "githubUrl": "",
+      "liveUrl": "",
+      "title": {
+        "ru": "Renessans — корпоративный каталог",
+        "en": "Renessans — Corporate Catalog",
+        "uz": "Renessans — korporativ katalog"
+      },
+      "subtitle": {
+        "ru": "Сайт-каталог металлоконструкций",
+        "en": "Metal Structures Catalog Website",
+        "uz": "Metall konstruktsiyalar katalogi"
+      },
+      "role": {
+        "ru": "Проектирование, Backend, Админка",
+        "en": "Planning, Backend, Admin Panel",
+        "uz": "Loyiha, Backend, Admin panel"
+      },
+      "description": {
+        "ru": "Корпоративный каталог ОсОО «Ренессанс Сервис»: пожарные щиты, электрические щиты, кабельные корзинки и металлоконструкции под заказ.",
+        "en": "Corporate catalog for Renessans Service: fire panels, electrical cabinets, cable trays, and custom metal structures.",
+        "uz": "Renessans Service uchun korporativ katalog: yong‘inga qarshi shkaflar, elektr shkaflari, kabel savatlari va metall konstruktsiyalar."
+      },
+      "result": {
+        "ru": "Проект находится в разработке. MVP запланирован на январь 2027 года.",
+        "en": "The project is in development. MVP is planned for January 2027.",
+        "uz": "Loyiha ishlab chiqilmoqda. MVP 2027-yil yanvariga rejalashtirilgan."
+      },
+      "stack": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "REST API",
+        "Каталог",
+        "Админка"
+      ]
+    }
+  ],
+
+  "services": [
+    {
+      "ru": "Django & DRF API",
+      "en": "Django & DRF API",
+      "uz": "Django & DRF API"
+    },
+    {
+      "ru": "Архитектура баз данных (PostgreSQL)",
+      "en": "Database Architecture (PostgreSQL)",
+      "uz": "Ma'lumotlar bazasi arxitekturasi (PostgreSQL)"
+    },
+    {
+      "ru": "Аутентификация и права доступа (JWT/OAuth)",
+      "en": "Authentication & Permissions (JWT/OAuth)",
+      "uz": "Autentifikatsiya va ruxsatlar (JWT/OAuth)"
+    },
+    {
+      "ru": "Telegram-боты (aiogram)",
+      "en": "Telegram Bots (aiogram)",
+      "uz": "Telegram-botlar (aiogram)"
+    },
+    {
+      "ru": "Платежи и внешние интеграции",
+      "en": "Payment & Hardware Integrations",
+      "uz": "To'lov va tashqi integratsiyalar"
+    },
+    {
+      "ru": "Деплой и CI/CD",
+      "en": "Deployment & CI/CD",
+      "uz": "Deploy va CI/CD"
+    }
+  ],
+
+  "experience": [
+    {
+      "period": {
+        "ru": "2025 — н.в.",
+        "en": "2025 — Present",
+        "uz": "2025 — hozirgacha"
+      },
+      "role": {
+        "ru": "Python / Django Backend-разработчик",
+        "en": "Python / Django Backend Developer",
+        "uz": "Python / Django Backend dasturchi"
+      },
+      "description": {
+        "ru": "Проектирование REST API, работа с PostgreSQL, разработка Telegram-ботов и деплой веб-приложений.",
+        "en": "Designing REST APIs, modeling PostgreSQL schemas, building Telegram bots, and deploying web services.",
+        "uz": "REST API loyihalash, PostgreSQL bazalari bilan ishlash, Telegram-botlar yaratish va veb-ilovalarni joylash."
+      },
+      "company": {
+        "ru": "Ош / Удалённо",
+        "en": "Osh / Remote",
+        "uz": "O'sh / Masofaviy"
+      }
+    },
+    {
+      "period": {
+        "ru": "2024 — 2025",
+        "en": "2024 — 2025",
+        "uz": "2024 — 2025"
+      },
+      "role": {
+        "ru": "Курс Django Python Developer",
+        "en": "Django Python Developer Course",
+        "uz": "Django Python Developer kursi"
+      },
+      "description": {
+        "ru": "Успешно завершил обучение backend-разработке на Python и Django.",
+        "en": "Completed intensive training in Python and Django backend engineering.",
+        "uz": "Python va Django bo‘yicha backend dasturlash kursini muvaffaqiyatli tamomladim."
+      },
+      "company": {
+        "ru": "Сертификат",
+        "en": "Certified",
+        "uz": "Sertifikat"
+      },
+      "certificateUrl": "./assets/media/Backend-разработка certificate.pdf"
+    }
+  ],
+
+  "contact": {
+    "formspreeEndpoint": "https://formspree.io/f/mkjbpaed",
+    "successMessage": {
+      "ru": "Спасибо! Сообщение успешно отправлено.",
+      "en": "Thank you! Your message has been sent.",
+      "uz": "Rahmat! Xabaringiz muvaffaqiyatli yuborildi."
+    },
+    "errorMessage": {
+      "ru": "Пожалуйста, заполните обязательные поля корректно.",
+      "en": "Please fill in the required fields correctly.",
+      "uz": "Iltimos, majburiy maydonlarni to'g'ri to'ldiring."
+    }
+  }
+}
