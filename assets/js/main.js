@@ -327,7 +327,8 @@
         },
       },
     ];
-    const PROJECTS = DEFAULT_PROJECTS;
+    let CMS_DATA = null;
+    let PROJECTS = DEFAULT_PROJECTS;
 
     /* -------------------------------------------------------
        3. BACKEND SERVICES (01–06)
@@ -340,7 +341,7 @@
       { ru: 'Платежи и внешние интеграции', en: 'Payment & Hardware Integrations', uz: "To'lov va tashqi integratsiyalar" },
       { ru: 'Деплой и CI/CD', en: 'Deployment & CI/CD', uz: 'Deploy va CI/CD' },
     ];
-    const SERVICES = DEFAULT_SERVICES;
+    let SERVICES = DEFAULT_SERVICES;
 
     /* -------------------------------------------------------
        4. EXPERIENCE & EDUCATION TIMELINE
@@ -368,7 +369,7 @@
         certificateUrl: './assets/media/Backend-разработка certificate.pdf',
       },
     ];
-    const EXPERIENCES = DEFAULT_EXPERIENCES;
+    let EXPERIENCES = DEFAULT_EXPERIENCES;
 
     /* -------------------------------------------------------
        5. STATE & HELPERS
@@ -572,6 +573,58 @@
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key] !== undefined) el.placeholder = dict[key];
       });
+
+      if (CMS_DATA) {
+        const profile = CMS_DATA.profile;
+        if (profile) {
+          document.title = `${profile.fullName} - ${profile.role}`;
+          document.querySelectorAll('[data-i18n="brandName"]').forEach((el) => {
+            el.textContent = profile.name;
+          });
+          document.querySelectorAll('[data-i18n="locationLabel"]').forEach((el) => {
+            el.textContent = profile.location[currentLang];
+          });
+          document.querySelectorAll('a[href^="mailto:"]').forEach((el) => {
+            el.href = `mailto:${profile.email}`;
+            if (el.textContent.trim() !== 'Email') el.textContent = profile.email;
+          });
+          document.querySelectorAll('a[href^="tel:"]').forEach((el) => {
+            el.href = `tel:${profile.phone}`;
+            el.textContent = profile.phoneDisplay;
+          });
+          document.querySelectorAll('a[href*="github.com/abubackend10"]').forEach((el) => {
+            el.href = profile.github;
+          });
+        }
+
+        if (CMS_DATA.hero && CMS_DATA.hero[currentLang]) {
+          const heroBio = document.querySelector('[data-i18n="heroBio"]');
+          if (heroBio) heroBio.textContent = CMS_DATA.hero[currentLang];
+        }
+
+        const heroName = document.querySelector('[data-i18n="heroName"]');
+        if (heroName && profile && profile.fullName) {
+          const nameParts = profile.fullName.trim().split(/\s+/);
+          const firstName = nameParts.shift() || profile.fullName;
+          heroName.innerHTML = `<span>${firstName}</span><span>${nameParts.join(' ')}</span>`;
+        }
+
+        if (CMS_DATA.stats) {
+          const statProjects = document.querySelector('[data-stat="projects"]');
+          const statYears = document.querySelector('[data-stat="years"]');
+          const statApi = document.querySelector('[data-stat="api"]');
+          if (statProjects) statProjects.textContent = CMS_DATA.stats.projects;
+          if (statYears) statYears.textContent = CMS_DATA.stats.years;
+          if (statApi) statApi.textContent = CMS_DATA.stats.apiQuality;
+        }
+
+        if (CMS_DATA.contact) {
+          const contactForm = document.getElementById('contactForm');
+          if (contactForm) contactForm.action = CMS_DATA.contact.formspreeEndpoint;
+          dict.formSuccessToast = CMS_DATA.contact.successMessage[currentLang];
+          dict.formErrorToast = CMS_DATA.contact.errorMessage[currentLang];
+        }
+      }
 
       renderHomeProjects();
       renderServices();
@@ -873,9 +926,36 @@
       btn.addEventListener('click', () => setLanguage(btn.dataset.langBtn));
     });
 
+    async function loadPortfolioData() {
+      try {
+        const response = await fetch('./data/site.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Could not load site data: ${response.status}`);
+        CMS_DATA = await response.json();
+
+        if (CMS_DATA.projects) {
+          PROJECTS = CMS_DATA.projects.map((project) => ({
+            ...project,
+            desc: project.description || project.desc || {},
+            fallback: project.fallback || project.image,
+          }));
+        }
+        if (CMS_DATA.services) SERVICES = CMS_DATA.services;
+        if (CMS_DATA.experience) {
+          EXPERIENCES = CMS_DATA.experience.map((item) => ({
+            ...item,
+            desc: item.description || item.desc || {},
+          }));
+        }
+      } catch (error) {
+        console.warn(error);
+      }
+    }
+
     document.getElementById('copyrightYear').textContent = new Date().getFullYear();
-    setLanguage('ru');
-    handleRoute();
-    updateClock();
-    setInterval(updateClock, 1000);
+    loadPortfolioData().finally(() => {
+      setLanguage('ru');
+      handleRoute();
+      updateClock();
+      setInterval(updateClock, 1000);
+    });
 
