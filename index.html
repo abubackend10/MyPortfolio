@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Абубакр — Python / Django Backend Developer</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#f3f3f1',
+            ink: '#111111',
+            muted: '#666666',
+            hairline: '#dadad6',
+            surface: '#e9e9e5',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-transparent transition-colors duration-300" id="siteHeader">
+    <div class="w-full px-5 sm:px-8 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Left: Brand / Name -->
+      <a
+        href="./index.html"
+        data-route="home"
+        class="text-sm sm:text-[15px] font-medium tracking-tight text-ink hover:opacity-70 transition-opacity whitespace-nowrap"
+        data-i18n="brandName"
+      >
+        Абубакр
+      </a>
+
+      <!-- Right: Live Clock + Language Switcher + Menu Pill -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Live Local Clock (Osh, Kyrgyzstan) -->
+        <div class="hidden md:flex items-center gap-1.5 text-xs text-muted whitespace-nowrap">
+          <span data-i18n="locationLabel">Ош, Кыргызстан</span>
+          <span class="tabular-nums text-ink/75 font-medium" id="headerClock">12:00</span>
+        </div>
+
+        <!-- Language Switcher Pills -->
+        <div class="flex items-center bg-surface rounded-full p-0.5 border border-hairline" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            data-lang-btn="ru"
+            class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full transition-all duration-200 bg-ink text-white"
+          >RU</button>
+          <button
+            type="button"
+            data-lang-btn="en"
+            class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full transition-all duration-200 text-muted hover:text-ink"
+          >EN</button>
+          <button
+            type="button"
+            data-lang-btn="uz"
+            class="lang-btn px-2.5 py-1 text-[11px] font-medium rounded-full transition-all duration-200 text-muted hover:text-ink"
+          >UZ</button>
+        </div>
+
+        <!-- Black Pill Menu Button -->
+        <button
+          type="button"
+          id="menuToggleBtn"
+          aria-expanded="false"
+          aria-controls="menuDrawer"
+          class="inline-flex items-center gap-2 bg-ink text-white text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-black/85 active:scale-95 transition-all whitespace-nowrap"
+        >
+          <span data-i18n="menuBtn">Меню</span>
+          <span class="flex flex-col gap-[3px] w-3.5" aria-hidden="true">
+            <span class="w-full h-[1.5px] bg-white rounded-full"></span>
+            <span class="w-full h-[1.5px] bg-white rounded-full"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULLSCREEN OVERLAY NAVIGATION DRAWER -->
+  <div id="menuDrawer" class="fixed inset-0 z-50 bg-black/30 flex justify-end" aria-hidden="true">
+    <aside class="menu-panel h-full w-full max-w-[420px] bg-ink text-white flex flex-col justify-between p-6 sm:p-8 shadow-2xl" role="dialog" aria-modal="true" aria-label="Navigation">
+      <div class="flex items-center justify-between">
+        <a href="./index.html" data-route="home" class="drawer-link text-sm sm:text-base font-medium tracking-tight text-white/90" data-i18n="brandName">Абубакр</a>
+        <button
+          type="button"
+          id="menuCloseBtn"
+          class="inline-flex items-center gap-2 bg-white text-ink text-xs sm:text-[13px] font-medium px-5 py-2.5 rounded-full hover:bg-white/90 active:scale-95 transition-all"
+        >
+          <span data-i18n="closeBtn">Закрыть</span>
+          <span aria-hidden="true" class="text-sm leading-none">&times;</span>
+        </button>
+      </div>
+
+      <nav class="my-auto py-8">
+        <ul class="flex flex-col gap-3">
+          <li>
+            <a href="./index.html" data-route="home" class="drawer-link inline-flex items-baseline gap-4 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.04em] hover:text-white/60 transition-colors">
+              <span class="text-xs font-normal tracking-normal text-white/40 tabular-nums">01</span>
+              <span data-i18n="navHome">Главная</span>
+            </a>
+          </li>
+          <li>
+            <a href="./index.html" data-route="about" class="drawer-link inline-flex items-baseline gap-4 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.04em] hover:text-white/60 transition-colors">
+              <span class="text-xs font-normal tracking-normal text-white/40 tabular-nums">02</span>
+              <span data-i18n="navAbout">Обо мне</span>
+            </a>
+          </li>
+          <li>
+            <a href="./index.html" data-route="work" class="drawer-link inline-flex items-baseline gap-4 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.04em] hover:text-white/60 transition-colors">
+              <span class="text-xs font-normal tracking-normal text-white/40 tabular-nums">03</span>
+              <span data-i18n="navWork">Проекты</span>
+            </a>
+          </li>
+          <li>
+            <a href="./index.html" data-route="contact" class="drawer-link inline-flex items-baseline gap-4 font-display text-4xl sm:text-5xl font-semibold tracking-[-0.04em] hover:text-white/60 transition-colors">
+              <span class="text-xs font-normal tracking-normal text-white/40 tabular-nums">04</span>
+              <span data-i18n="navContact">Контакты</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="pt-6 border-t border-white/15 flex flex-col gap-4 text-xs text-white/60">
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:abubakrdev10@gmail.com" class="hover:text-white transition-colors">abubakrdev10@gmail.com</a>
+          <span>&bull;</span>
+          <span data-i18n="locationLabel">Ош, Кыргызстан</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="https://github.com/abubackend10" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+          <a href="mailto:abubakrdev10@gmail.com" class="hover:text-white transition-colors">Email</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1">
+
+    <!-- VIEW 1: HOME -->
+    <section id="view-home" class="page-view is-active">
+      <!-- HERO SECTION -->
+      <div class="hero-section w-full overflow-hidden px-5 sm:px-8 lg:px-0">
+        <!-- Left: Name -->
+        <div class="hero-title">
+          <h1 class="hero-name font-display font-semibold text-ink" data-i18n="heroName">
+            <span>Абубакр</span><span>Муродилжонов</span>
+          </h1>
+        </div>
+
+        <!-- Center: Portrait -->
+        <div class="hero-photo order-3 mt-6 lg:mt-0">
+          <!-- Hero portrait -->
+          <div class="hero-portrait">
+            <div class="portrait-blur" aria-hidden="true">
+              <img src="./assets/media/abubakr-portrait.png" alt="" />
+            </div>
+            <img class="portrait-sharp relative" src="./assets/media/abubakr-portrait.png" alt="Abubakr portrait" />
+          </div>
+        </div>
+
+        <!-- Right: Positioning -->
+        <div class="hero-about order-2 mt-6 lg:mt-0">
+          <p class="text-sm lg:text-[15px] leading-[1.6] text-ink/90 max-w-[360px]" data-i18n="heroBio">
+            Backend-разработчик из Оша. Проектирую надёжные REST API, базы данных PostgreSQL, Telegram-ботов и веб-сервисы на Python, Django и DRF.
+          </p>
+        </div>
+
+        <!-- Bottom labels -->
+        <div class="hero-labels order-4 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-muted">
+          <span>Python &amp; Django</span>
+          <span>REST API &amp; PostgreSQL</span>
+          <span>Telegram Bots &amp; CI/CD</span>
+        </div>
+      </div>
+
+      <!-- SELECTED WORKS SECTION (2 Example Projects) -->
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8 sm:mb-10 reveal">
+          <div class="flex items-start gap-2">
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.035em] text-ink" data-i18n="selectedWorksTitle">
+              Избранные проекты
+            </h2>
+            <span class="text-[11px] sm:text-xs font-medium text-muted mt-1 tabular-nums">01—02</span>
+          </div>
+          <a
+            href="./index.html"
+            data-route="work"
+            class="inline-flex items-center justify-center bg-ink text-white text-xs sm:text-[13px] font-medium px-5 py-2.5 rounded-full hover:bg-black/85 active:scale-95 transition-all"
+            data-i18n="viewAllBtn"
+          >
+            Смотреть все
+          </a>
+        </div>
+
+        <div id="homeProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      </div>
+
+      <!-- SERVICES / CAPABILITIES SECTION (01–06) -->
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
+          <!-- Left Intro Column -->
+          <div class="lg:col-span-4 reveal">
+            <p class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3" data-i18n="servicesLabel">Направления</p>
+            <p class="text-[13px] sm:text-sm leading-relaxed text-muted max-w-[270px]" data-i18n="servicesIntro">
+              Полный цикл серверной разработки: от архитектуры моделей и миграций до деплоя, документации API и поддержки в продакшене.
+            </p>
+          </div>
+
+          <!-- Right Numbered Services List (01 - 06) -->
+          <div class="lg:col-span-8 reveal" id="servicesList"></div>
+        </div>
+      </div>
+
+      <!-- WHO AM I? SECTION -->
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Label -->
+          <div class="lg:col-span-4 reveal">
+            <h2 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-ink" data-i18n="whoAmITitle">
+              Кто я?
+            </h2>
+          </div>
+
+          <!-- Right Content -->
+          <div class="lg:col-span-8 reveal">
+            <p class="text-base sm:text-lg lg:text-[20px] leading-[1.45] tracking-[-0.015em] text-ink mb-5 max-w-[680px]" data-i18n="whoAmIP1">
+              Я строю чистую, предсказуемую и масштабируемую серверную логику на Python и Django — чтобы фронтенд и мобильные приложения работали быстро и без сбоев.
+            </p>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-muted mb-12 max-w-[640px]" data-i18n="whoAmIP2">
+              Внимание к архитектуре базы данных, безопасности эндпоинтов и читаемости кода позволяет легко развивать проект и добавлять новые функции без переписывания основы.
+            </p>
+
+            <!-- 3-Column Stats Row -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-hairline mb-10">
+              <div>
+                <div class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.04em] text-ink tabular-nums">2+</div>
+                <div class="text-[11px] sm:text-xs text-muted mt-1.5" data-i18n="statProjects">активных проекта</div>
+              </div>
+              <div>
+                <div class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.04em] text-ink tabular-nums">1+</div>
+                <div class="text-[11px] sm:text-xs text-muted mt-1.5" data-i18n="statYears">год в разработке</div>
+              </div>
+              <div>
+                <div class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.04em] text-ink tabular-nums">100%</div>
+                <div class="text-[11px] sm:text-xs text-muted mt-1.5" data-i18n="statApi">чистый REST API</div>
+              </div>
+            </div>
+
+            <a
+              href="./index.html"
+              data-route="about"
+              class="inline-flex items-center justify-center bg-ink text-white text-xs sm:text-[13px] font-medium px-6 py-3 rounded-full hover:bg-black/85 active:scale-95 transition-all"
+              data-i18n="learnMoreBtn"
+            >
+              Подробнее обо мне
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ABOUT -->
+    <section id="view-about" class="page-view">
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-16 pb-16 sm:pb-24">
+        <p class="text-[11px] uppercase tracking-[0.08em] text-muted mb-4" data-i18n="aboutKicker">Обо мне</p>
+
+        <!-- About Top Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-7 reveal">
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.045em] text-ink mb-8" data-i18n="aboutHeading">
+              Обо мне
+            </h1>
+            <p class="text-base sm:text-lg leading-relaxed text-ink/90 mb-5 max-w-[600px]" data-i18n="aboutP1">
+              Меня зовут Абубакр, я Python / Django Backend-разработчик из Оша. Прошёл профильное обучение с сертификатом Django Python Developer и сейчас развиваю коммерческие и собственные веб-проекты.
+            </p>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-muted mb-8 max-w-[600px]" data-i18n="aboutP2">
+              Фокусируюсь на разработке REST API, проектировании реляционных баз данных PostgreSQL, настройке авторизации (JWT/OAuth), интеграциях с Telegram-ботами и аккуратном деплое сервисов.
+            </p>
+
+            <!-- Tech Stack Pills -->
+            <div class="flex flex-wrap gap-2 mb-10">
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">Python</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">Django</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">DRF</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">PostgreSQL</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">JWT / OAuth</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">aiogram</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">Docker</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-ink">Git / CI/CD</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="./index.html"
+                data-route="contact"
+                class="inline-flex items-center justify-center bg-ink text-white text-xs sm:text-[13px] font-medium px-6 py-3 rounded-full hover:bg-black/85 active:scale-95 transition-all"
+                data-i18n="contactBtn"
+              >
+                Связаться
+              </a>
+              <a
+                href="./index.html"
+                data-route="work"
+                class="inline-flex items-center justify-center bg-surface text-ink border border-hairline text-xs sm:text-[13px] font-medium px-6 py-3 rounded-full hover:bg-ink hover:text-white hover:border-ink active:scale-95 transition-all"
+                data-i18n="viewAllBtn"
+              >
+                Смотреть все
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 reveal">
+            <div class="rounded-2xl overflow-hidden bg-surface aspect-[4/4.6] max-w-[440px] lg:ml-auto border border-hairline">
+              <!-- About portrait -->
+              <img
+                src="./assets/media/abubakr-portrait2.png"
+                alt="Abubakr Portrait"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience & Education Timeline -->
+        <div class="mt-20 sm:mt-28 reveal">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.035em] text-ink mb-8" data-i18n="experienceTitle">
+            Опыт и обучение
+          </h2>
+          <div id="experienceList" class="border-t border-hairline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: WORK -->
+    <section id="view-work" class="page-view">
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-16 pb-16 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
+          <div class="lg:col-span-7 reveal">
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.12] tracking-[-0.035em] text-ink max-w-[680px]" data-i18n="workHeading">
+              Мои backend-проекты: от готовых продакшн API до сервисов, которые сейчас в активной разработке.
+            </h1>
+          </div>
+
+          <!-- Status Filter Pills: All / Live / In Progress -->
+          <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-2 reveal" id="workFilters"></div>
+        </div>
+
+        <div id="workProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PROJECT DETAIL -->
+    <section id="view-project" class="page-view">
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-8 sm:pt-12 pb-16 sm:pb-24">
+        <button type="button" id="projectBackBtn" class="text-xs sm:text-sm text-muted hover:text-ink transition-colors mb-10">
+          &larr; <span data-i18n="backToProjects">Назад к проектам</span>
+        </button>
+
+        <div class="project-detail-hero grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-end pb-10 sm:pb-14 border-b border-hairline">
+          <div class="md:col-span-8">
+            <p id="projectDetailKicker" class="text-[11px] uppercase tracking-[0.1em] text-muted mb-4"></p>
+            <h1 id="projectDetailTitle" class="font-display text-5xl sm:text-6xl lg:text-[78px] font-semibold leading-[0.95] tracking-[-0.055em] text-ink"></h1>
+            <p id="projectDetailSubtitle" class="mt-5 text-base sm:text-lg text-muted max-w-[620px]"></p>
+          </div>
+          <div class="md:col-span-4 pb-1">
+            <div class="grid grid-cols-2 gap-x-6 gap-y-5 text-xs sm:text-[13px]">
+              <div><p class="text-muted mb-1">Год</p><p id="projectDetailYear" class="font-medium text-ink"></p></div>
+              <div><p class="text-muted mb-1">Роль</p><p id="projectDetailRole" class="font-medium text-ink"></p></div>
+              <div class="col-span-2"><p class="text-muted mb-1">Стек</p><p id="projectDetailStack" class="font-medium text-ink"></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 sm:mt-10 overflow-hidden rounded-sm bg-surface">
+          <img id="projectDetailImage" src="" alt="" class="w-full h-[280px] sm:h-[430px] lg:h-[610px] object-cover" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-5 sm:gap-10 py-10 border-b border-hairline">
+          <p class="text-[11px] text-muted uppercase tracking-[0.08em]">Описание</p>
+          <p id="projectDetailDesc" class="text-sm sm:text-base leading-[1.75] text-ink/80 max-w-[760px]"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-5 sm:gap-10 py-10">
+          <p class="text-[11px] text-muted uppercase tracking-[0.08em]">Результат</p>
+          <div id="projectDetailResult" class="text-sm sm:text-base leading-[1.75] text-ink/80 max-w-[760px]"></div>
+        </div>
+
+        <div class="mt-10 sm:mt-16">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.04em]">Другие проекты</h2>
+            <a href="./index.html" data-route="work" class="px-4 py-2 rounded-full bg-ink text-white text-xs hover:bg-black/85 transition-colors">Все проекты</a>
+          </div>
+          <div id="projectDetailMore" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CONTACT -->
+    <section id="view-contact" class="page-view">
+      <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-16 pb-16 sm:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 reveal">
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[40px] font-medium leading-[1.15] tracking-[-0.035em] text-ink mb-6" data-i18n="contactHeading">
+              Любой сильный сервис начинается с разговора. Опишите вашу задачу, и мы вместе спроектируем надёжное backend-решение.
+            </h1>
+            <a
+              href="mailto:abubakrdev10@gmail.com"
+              class="inline-block text-sm sm:text-base font-medium text-ink underline underline-offset-4 decoration-hairline hover:decoration-ink transition-colors mb-4"
+            >
+              abubakrdev10@gmail.com
+            </a>
+            <div class="mb-4">
+              <a href="tel:+996555212293" class="text-sm font-medium text-ink hover:text-muted transition-colors">+996 555 212 293</a>
+            </div>
+            <div class="text-xs text-muted flex items-center gap-2 mb-8">
+              <span data-i18n="locationLabel">Ош, Кыргызстан</span>
+              <span>&bull;</span>
+              <span class="tabular-nums font-medium text-ink" id="contactClock">12:00</span>
+            </div>
+            <div class="w-[180px] sm:w-[210px] aspect-[4/4.6] rounded-2xl overflow-hidden bg-surface border border-hairline">
+              <img
+                src="./assets/media/abubakr-portrait2.png"
+                alt="Abubakr"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="lg:col-span-7 reveal lg:pt-2">
+            <form
+              id="contactForm"
+              class="space-y-7 max-w-[600px]"
+              action="https://formspree.io/f/mkjbpaed"
+              method="POST"
+              novalidate
+            >
+              <input type="hidden" name="_subject" value="Новая заявка с портфолио" />
+              <div>
+                <label for="inputName" class="block text-xs font-medium text-muted mb-1" data-i18n="formNameLabel">Имя</label>
+                <input
+                  id="inputName"
+                  name="name"
+                  type="text"
+                  required
+                  class="line-input"
+                  data-i18n-placeholder="formNamePh"
+                  placeholder="Алишер Каримов"
+                />
+              </div>
+
+              <div>
+                <label for="inputEmail" class="block text-xs font-medium text-muted mb-1" data-i18n="formEmailLabel">Электронная почта</label>
+                <input
+                  id="inputEmail"
+                  name="email"
+                  type="email"
+                  required
+                  class="line-input"
+                  data-i18n-placeholder="formEmailPh"
+                  placeholder="alisher@company.com"
+                />
+              </div>
+
+              <div>
+                <label for="inputScope" class="block text-xs font-medium text-muted mb-1" data-i18n="formScopeLabel">Тип задачи</label>
+                <select id="inputScope" name="scope" class="line-input cursor-pointer bg-canvas">
+                  <option value="" data-i18n="formScopeOpt0">Выберите направление</option>
+                  <option value="api" data-i18n="formScopeOpt1">Django / DRF REST API</option>
+                  <option value="bot" data-i18n="formScopeOpt2">Telegram-бот (aiogram)</option>
+                  <option value="db" data-i18n="formScopeOpt3">База данных / Оптимизация</option>
+                  <option value="full" data-i18n="formScopeOpt4">Веб-сервис под ключ</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inputDetails" class="block text-xs font-medium text-muted mb-1" data-i18n="formDetailsLabel">Сообщение</label>
+                <textarea
+                  id="inputDetails"
+                  name="message"
+                  rows="4"
+                  required
+                  class="line-input resize-none"
+                  data-i18n-placeholder="formDetailsPh"
+                  placeholder="Расскажите о проекте, сроках и стеке..."
+                ></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center bg-ink text-white text-xs sm:text-[13px] font-medium px-7 py-3.5 rounded-full hover:bg-black/85 active:scale-95 transition-all"
+                  data-i18n="formSubmitBtn"
+                >
+                  Отправить сообщение
+                </button>
+                <p class="text-xs text-muted mt-4" data-i18n="formNote">
+                  Ответ вы получите в течение одного рабочего дня.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-8 border-t border-hairline">
+    <!-- Massive Display CTA -->
+    <a
+      href="./index.html"
+      data-route="contact"
+      class="block font-display text-[clamp(3.2rem,14vw,12.5rem)] font-semibold leading-[0.88] tracking-[-0.05em] text-ink hover:opacity-75 transition-opacity mb-14 sm:mb-20 select-none"
+      data-i18n="footerCta"
+    >
+      Давайте<br />обсудим
+    </a>
+
+    <!-- 4-Column Bottom Metadata Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 pb-12 border-b border-hairline text-xs sm:text-[13px]">
+      <!-- Col 1: Brand Tagline -->
+      <div class="col-span-2 md:col-span-1">
+        <p class="font-medium text-ink mb-2" data-i18n="brandName">Абубакр</p>
+        <p class="text-muted leading-relaxed" data-i18n="footerTagline">
+          Нужен надёжный backend для проекта?<br />Давайте обсудим архитектуру.
+        </p>
+      </div>
+
+      <!-- Col 2: Menu Links -->
+      <div>
+        <p class="text-muted mb-3 text-xs" data-i18n="footerMenuTitle">Меню</p>
+        <ul class="space-y-2 text-ink">
+          <li><a href="./index.html" data-route="home" class="hover:text-muted transition-colors" data-i18n="navHome">Главная</a></li>
+          <li><a href="./index.html" data-route="about" class="hover:text-muted transition-colors" data-i18n="navAbout">Обо мне</a></li>
+          <li><a href="./index.html" data-route="work" class="hover:text-muted transition-colors" data-i18n="navWork">Проекты</a></li>
+          <li><a href="./index.html" data-route="contact" class="hover:text-muted transition-colors" data-i18n="navContact">Контакты</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Social Links -->
+      <div>
+        <p class="text-muted mb-3 text-xs" data-i18n="footerSocialTitle">Ссылки</p>
+        <ul class="space-y-2 text-ink">
+          <li><a href="https://github.com/abubackend10" target="_blank" rel="noopener noreferrer" class="hover:text-muted transition-colors">GitHub</a></li>
+          <li><a href="mailto:abubakrdev10@gmail.com" class="hover:text-muted transition-colors">Email</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Local Time -->
+      <div>
+        <p class="text-muted mb-3 text-xs" data-i18n="footerTimeTitle">Местное время</p>
+        <p class="text-ink font-medium" data-i18n="locationLabel">Ош, Кыргызстан</p>
+        <p class="text-muted tabular-nums mt-1" id="footerClock">12:00:00</p>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] sm:text-xs text-muted">
+      <p>&copy; <span id="copyrightYear">2026</span> <span data-i18n="brandName">Абубакр</span>. <span data-i18n="copyrightText">Все права защищены.</span></p>
+      <div class="flex items-center gap-2">
+        <a href="./index.html" data-route="contact" class="px-4 py-1.5 rounded-full bg-surface text-ink border border-hairline hover:bg-hairline transition-colors" data-i18n="footerPillContact">Связаться</a>
+        <a href="./index.html" data-route="work" class="px-4 py-1.5 rounded-full bg-ink text-white hover:bg-black/85 transition-colors" data-i18n="footerPillWork">Проекты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CERTIFICATE MODAL
+       ========================================================= -->
+  <div id="certificateModal" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="certificateModalTitle">
+    <div class="certificate-sheet bg-canvas text-ink w-full max-w-[980px] rounded-2xl overflow-hidden shadow-2xl h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-hairline shrink-0">
+        <h3 id="certificateModalTitle" class="font-display text-lg sm:text-xl font-semibold" data-i18n="certificateModalTitle">Сертификат о завершении курса</h3>
+        <div class="flex items-center gap-2">
+          <a
+            id="certificateDownloadBtn"
+            href="./assets/media/Backend-разработка certificate.pdf"
+            download
+            class="inline-flex items-center justify-center bg-ink text-white text-xs font-medium px-4 py-2 rounded-full hover:bg-black/85 transition-all"
+            data-i18n="certificateDownload"
+          >
+            Скачать
+          </a>
+          <button
+            type="button"
+            id="certificateCloseBtn"
+            aria-label="Close"
+            class="bg-surface text-ink hover:bg-hairline w-9 h-9 rounded-full flex items-center justify-center text-xl transition-all"
+          >&times;</button>
+        </div>
+      </div>
+      <iframe
+        id="certificateFrame"
+        src="./assets/media/Backend-разработка certificate.pdf"
+        title="Certificate"
+        class="w-full flex-1 bg-white"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-sheet bg-canvas text-ink w-full max-w-[920px] rounded-2xl overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Image -->
+      <div class="relative aspect-[16/9] bg-surface overflow-hidden shrink-0">
+        <img id="modalProjectImage" src="" alt="" class="w-full h-full object-cover" />
+        <button
+          type="button"
+          id="modalCloseBtn"
+          aria-label="Close"
+          class="absolute top-4 right-4 bg-white/95 text-ink hover:bg-white w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-md transition-all"
+        >&times;</button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-10 overflow-y-auto">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs mb-4">
+          <span id="modalProjectStatus" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium"></span>
+          <span id="modalProjectYear" class="px-3 py-1 rounded-full bg-surface text-muted tabular-nums"></span>
+          <span id="modalProjectRole" class="text-muted"></span>
+        </div>
+
+        <h3 id="modalProjectTitle" class="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.035em] text-ink mb-3"></h3>
+        <p id="modalProjectDesc" class="text-sm sm:text-base leading-relaxed text-muted mb-6 max-w-[720px]"></p>
+
+        <!-- Stack Badges -->
+        <div class="mb-8">
+          <p class="text-[11px] uppercase tracking-[0.08em] text-muted mb-2.5" data-i18n="modalStackLabel">Технологии</p>
+          <div id="modalProjectStack" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            id="modalBackBtn"
+            class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-ink hover:text-muted transition-colors"
+            data-i18n="backBtn"
+          >
+            &larr; Назад к проектам
+          </button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              id="modalGithubBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center bg-surface text-ink border border-hairline text-xs sm:text-[13px] font-medium px-5 py-2.5 rounded-full hover:border-ink transition-all"
+            >
+              GitHub &#8599;
+            </a>
+            <a
+              id="modalLiveBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center bg-ink text-white text-xs sm:text-[13px] font-medium px-5 py-2.5 rounded-full hover:bg-black/85 transition-all"
+              data-i18n="liveDemoBtn"
+            >
+              Live Demo &#8599;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3.5 rounded-full shadow-xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Application logic -->
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
